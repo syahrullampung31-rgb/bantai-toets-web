@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bantai Toets — Latihan Bahasa Belanda</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+:root{
+  --navy:#0e2a47; --navy2:#163a5f; --orange:#e8720c; --orange-d:#c75e05;
+  --bg:#eef2f6; --card:#ffffff; --ink:#1c2b3a; --muted:#5b6b7a; --line:#d7e0e8;
+  --field:#ffffff; --chip:#e3ecf4; --good:#1e7d46; --bad:#b3261e; --warn-bg:#fff4e5;
+  --shadow:0 2px 10px rgba(14,42,71,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1622; --card:#14232f; --ink:#e8eef4; --muted:#9db0c0; --line:#2a3d4e;
+    --field:#0f1d29; --chip:#1d3247; --warn-bg:#2c2113; --shadow:0 2px 10px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:38px;cursor:pointer}
+a{color:var(--orange-d)}
+@media (prefers-color-scheme:dark){a{color:#ffa04d}}
+
+/* ---------- Top navigation ---------- */
+.topbar{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;
+  padding:10px 14px 0;position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+.topbar-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.flag{display:inline-flex;flex-direction:column;width:30px;height:21px;border-radius:3px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.flag i{flex:1}.flag i:nth-child(1){background:#ae1c28}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#21468b}
+.topbar .tag{font-size:.86rem;color:#c9d8e6}
+.topbar .spacer{flex:1}
+.repo-link{color:#ffd9ae;font-size:.85rem;text-decoration:none;padding:8px 4px;display:inline-flex;align-items:center;min-height:36px}
+.repo-link:hover{text-decoration:underline}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;max-width:1180px;margin:8px auto 0}
+nav.tabs button{background:transparent;border:0;color:#c9d8e6;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;font-size:.95rem}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.tabs button.active{background:var(--bg);color:var(--navy)}
+@media (prefers-color-scheme:dark){nav.tabs button.active{color:#e8eef4}}
+.key-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8a97a5;margin-left:6px;vertical-align:middle}
+.key-dot.on{background:#37c978}
+
+main{max-width:1180px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:1.45rem;margin:.1em 0 .35em}
+h2{font-size:1.12rem;margin:1.1em 0 .5em}
+p.lead{color:var(--muted);margin:.2em 0 1em;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.tight{gap:6px}
+.grow{flex:1;min-width:160px}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:8px 16px;font-weight:600}
+.btn:hover{background:var(--navy2)}
+.btn.orange{background:var(--orange);border-color:var(--orange)}
+.btn.orange:hover{background:var(--orange-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--chip)}
+.btn.small{padding:5px 11px;font-size:.88rem;min-height:36px}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+input[type=text],input[type=password],input[type=number],input[type=search],input[type=url],select,textarea{
+  background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:40px;width:100%}
+textarea{line-height:1.55;resize:vertical}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+label.f:first-child{margin-top:0}
+.hint{font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  z-index:99;max-width:min(92vw,560px);font-size:.93rem;display:none}
+.toast.show{display:block}
+.toast.err{background:#8f1d16}
+
+/* ---------- Notes ---------- */
+.note-item{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;margin-bottom:9px;display:block}
+.note-item:hover{border-color:var(--navy2)}
+.note-item.sel{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.note-item .t{font-weight:700;display:block}
+.note-item .m{font-size:.8rem;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:3px;flex-wrap:wrap}
+.toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.toolbar button{background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:5px 11px;min-height:36px;font-size:.88rem}
+.editor{min-height:300px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--field);outline:none}
+.editor:focus{border-color:var(--orange)}
+.editor table{border-collapse:collapse;margin:8px 0}
+.editor td,.editor th{border:1px solid var(--line);padding:5px 10px;min-width:70px}
+.editor mark{background:#ffe58a;color:#3a2f00;padding:0 2px;border-radius:2px}
+.saved-note{font-size:.82rem;color:var(--muted)}
+
+/* ---------- Generator / forms ---------- */
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;
+  padding:8px 13px;min-height:40px;cursor:pointer;background:var(--field);font-weight:600;font-size:.92rem}
+.checks input{width:18px;height:18px;accent-color:var(--orange)}
+.checks label:has(input:checked){border-color:var(--orange);background:var(--warn-bg)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.spinner{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}.timebox.urgent{animation:none}}
+
+/* ---------- Lists ---------- */
+.list-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.list-item .grow{min-width:200px}
+.list-item .t{font-weight:700}
+.list-item .m{font-size:.83rem;color:var(--muted)}
+.score-badge{font-weight:800;font-size:1.05rem;color:var(--navy);background:var(--chip);
+  border-radius:9px;padding:6px 12px;min-width:74px;text-align:center}
+@media (prefers-color-scheme:dark){.score-badge{color:#ffd9ae}}
+
+/* ---------- Audio / video ---------- */
+.player{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.player audio{width:100%;margin:8px 0}
+.player .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.player .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.player .btn.ghost.on{background:var(--orange);border-color:var(--orange)}
+.yt-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:0 0 14px}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ============================================================
+   MOODLE QUIZ — sengaja selalu terang seperti Moodle asli
+   ============================================================ */
+.moodle{background:#f4f5f7;color:#1d2125;border-radius:6px;padding:14px;margin:-4px -4px 0;
+  font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif}
+.moodle .back-btn{background:#d9dee6;color:#333f4e;border:1px solid #b9c2cf;border-radius:4px;
+  padding:6px 18px;font-weight:600;min-height:36px}
+.moodle .back-btn:hover{background:#c9d2de}
+.moodle h1{font-size:1.5rem;font-weight:500;color:#1d2125;margin:12px 0 4px}
+.moodle .quiz-meta{color:#5f6b76;font-size:.92rem;margin-bottom:14px}
+.moodle-layout{display:grid;grid-template-columns:1fr 230px;gap:22px;align-items:start}
+@media (max-width:820px){.moodle-layout{grid-template-columns:1fr}.moodle-side{order:-1}}
+.q-card{display:grid;grid-template-columns:150px 1fr;gap:0;background:#fff;border:1px solid #dee2e6;border-radius:4px;overflow:hidden}
+@media (max-width:640px){.q-card{grid-template-columns:1fr}}
+.q-info{background:#eef3f8;padding:14px;border-right:1px solid #dee2e6;font-size:.9rem}
+@media (max-width:640px){.q-info{border-right:0;border-bottom:1px solid #dee2e6;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}}
+.q-info .qno{font-weight:700;color:#0f6cbf;font-size:1rem}
+.q-info .st{color:#495057}
+.q-info .flag-link{background:none;border:0;color:#0f6cbf;padding:6px 0;min-height:36px;font-size:.9rem;text-align:left}
+.q-info .flag-link:hover{text-decoration:underline}
+.q-body{padding:18px 20px}
+.q-body .passage{background:#f8f9fa;border:1px solid #e3e7eb;border-radius:4px;padding:13px 16px;margin-bottom:14px;white-space:pre-wrap}
+.q-text{font-size:1.05rem;margin:0 0 14px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:4px;cursor:pointer;min-height:40px}
+.opt:hover{background:#f1f5f9}
+.opt input{width:18px;height:18px;margin-top:2px;accent-color:#0f6cbf;flex:none}
+.opt .letter{font-weight:600;color:#495057;flex:none}
+.q-body input[type=text]{background:#fff;color:#1d2125;border:1px solid #b9c2cf;border-radius:4px;max-width:420px}
+.match-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #eef1f4}
+@media (max-width:560px){.match-row{grid-template-columns:1fr;gap:4px}}
+.match-row select{background:#fff;color:#1d2125;border:1px solid #b9c2cf;border-radius:4px}
+.q-nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.moodle .nav-btn{background:#0f6cbf;color:#fff;border:1px solid #0f6cbf;border-radius:4px;padding:8px 20px;font-weight:600}
+.moodle .nav-btn:hover{background:#0b5cad}
+.moodle .nav-btn.grey{background:#e9ecef;color:#333f4e;border-color:#c3ccd6}
+.moodle-side .panel{background:#fff;border:1px solid #dee2e6;border-radius:4px;padding:13px 14px;margin-bottom:14px}
+.moodle-side h3{margin:0 0 10px;font-size:1rem;font-weight:600;color:#1d2125}
+.qgrid{display:flex;flex-wrap:wrap;gap:5px}
+.qgrid button{position:relative;width:38px;height:38px;padding:0;background:#fff;border:1px solid #adb5bd;
+  border-radius:3px;font-size:.9rem;color:#1d2125}
+.qgrid button.answered{background:#6c757d;color:#fff}
+.qgrid button.current{border:2.5px solid #1d2125;font-weight:800}
+.qgrid button .tri{position:absolute;top:0;right:0;width:0;height:0;
+  border-top:11px solid #d6336c;border-left:11px solid transparent}
+.finish-link{display:inline-block;margin-top:12px;color:#e8720c;font-weight:700;background:none;border:0;
+  padding:8px 2px;min-height:38px;font-size:.95rem}
+.finish-link:hover{text-decoration:underline}
+.timebox{background:#f8d7da;border:1px solid #e5a9ae;color:#842029;border-radius:4px;
+  padding:10px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.timebox .t{font-variant-numeric:tabular-nums}
+.timebox.urgent{background:#f1aeb5;color:#58151c;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{background:#f8d7da}}
+.hide-btn{background:#343a40;color:#fff;border:1px solid #343a40;border-radius:4px;padding:5px 14px;min-height:36px;font-weight:600}
+.summary-table{width:100%;border-collapse:collapse;background:#fff}
+.summary-table th,.summary-table td{border:1px solid #dee2e6;padding:9px 12px;text-align:left;font-size:.95rem;color:#1d2125}
+.summary-table th{background:#eef3f8}
+
+/* ---------- Review ---------- */
+.review-q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.review-q .verdict{font-weight:800}
+.review-q .verdict.ok{color:var(--good)}
+.review-q .verdict.no{color:var(--bad)}
+.review-q .expl{background:var(--chip);border-radius:9px;padding:11px 14px;margin-top:10px;font-size:.93rem}
+.big-score{font-size:2.1rem;font-weight:800;line-height:1.1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-row">
+    <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong style="font-size:1.08rem;letter-spacing:.01em">Bantai Toets</strong>
+    <span class="tag">Catat &amp; berlatih bahasa Belanda — kuis gaya Moodle</span>
+    <span class="spacer"></span>
+    <a class="repo-link" href="https://github.com/syahrullampung31-rgb/bantai-toets" target="_blank" rel="noopener">Repo GitHub ↗</a>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Menu utama">
+    <button data-view="catatan" class="active">Catatan</button>
+    <button data-view="materi">Materi</button>
+    <button data-view="generator">Buat Kuis</button>
+    <button data-view="mendengar">Mendengar</button>
+    <button data-view="kuis">Kuis &amp; Riwayat</button>
+    <button data-view="pengaturan">Pengaturan API<span class="key-dot" id="keyDot" title="Status API key"></span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ================= CATATAN ================= -->
+  <section id="view-catatan">
+    <h1>Catatan</h1>
+    <p class="lead">Tulis catatan bahasa Belandamu di sini — kosa kata, tata bahasa, atau apa pun dari kelas. Catatan bisa langsung dijadikan bahan kuis.</p>
+    <div class="grid2">
+      <div>
+        <div class="row tight" style="margin-bottom:10px">
+          <div class="grow"><input type="search" id="noteSearch" placeholder="Cari catatan…" aria-label="Cari catatan"></div>
+          <button class="btn orange" id="newNoteBtn">+ Catatan baru</button>
+        </div>
+        <select id="noteCatFilter" aria-label="Filter kategori" style="margin-bottom:12px">
+          <option value="">Semua kategori</option>
+          <option>Kosa Kata</option><option>Tata Bahasa</option><option>Membaca</option><option>Mendengar</option>
+        </select>
+        <div id="noteList"></div>
+      </div>
+      <div class="card" id="noteEditorCard">
+        <div id="noteEditorEmpty" class="empty">Belum ada catatan yang dipilih.<br>Klik <strong>+ Catatan baru</strong> untuk mulai menulis.</div>
+        <div id="noteEditor" hidden>
+          <div class="row">
+            <div class="grow"><input type="text" id="noteTitle" placeholder="Judul catatan" aria-label="Judul catatan"></div>
+            <select id="noteCat" aria-label="Kategori" style="width:auto">
+              <option>Kosa Kata</option><option>Tata Bahasa</option><option>Membaca</option><option>Mendengar</option>
+            </select>
+          </div>
+          <div class="toolbar" role="toolbar" aria-label="Format teks">
+            <button data-cmd="bold"><strong>B</strong></button>
+            <button data-cmd="italic"><em>I</em></button>
+            <button data-cmd="h2">Judul</button>
+            <button data-cmd="insertUnorderedList">• Daftar</button>
+            <button data-cmd="insertOrderedList">1. Daftar</button>
+            <button data-cmd="highlight">Stabilo</button>
+            <button data-cmd="table">Tabel</button>
+          </div>
+          <div class="editor" id="noteBody" contenteditable="true" aria-label="Isi catatan"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn orange" id="noteQuizBtn">Buat kuis dari catatan ini</button>
+            <button class="btn ghost small" id="notePinBtn">Pin</button>
+            <button class="btn danger small" id="noteDeleteBtn">Hapus</button>
+            <span class="saved-note" id="noteSaved"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MATERI ================= -->
+  <section id="view-materi" hidden>
+    <h1>Upload Materi</h1>
+    <p class="lead">Tempel teks, atau upload file. TXT dibaca langsung, DOCX diekstrak di browser, sedangkan PDF dan gambar (OCR) dibaca memakai Gemini — jadi API key harus sudah diisi di Pengaturan API. Satu materi bisa dipakai membuat banyak kuis.</p>
+    <div class="grid2">
+      <div class="card">
+        <label class="f" for="matTitle">Judul materi</label>
+        <input type="text" id="matTitle" placeholder="Mis. Bab 3 — De/het en meervoud">
+        <label class="f" for="matCat">Kategori</label>
+        <select id="matCat"><option>Kosa Kata</option><option>Tata Bahasa</option><option>Membaca</option><option>Mendengar</option></select>
+        <label class="f" for="matFile">Upload file (PDF, DOCX, TXT, gambar)</label>
+        <input type="file" id="matFile" accept=".pdf,.docx,.txt,.md,image/*" style="min-height:44px;padding:8px 0">
+        <p class="hint" id="matFileStatus"></p>
+        <label class="f" for="matText">Isi materi (preview — boleh diedit sebelum disimpan)</label>
+        <textarea id="matText" rows="12" placeholder="Tempel teks materi di sini, atau upload file di atas…"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn orange" id="matSaveBtn">Simpan sebagai Materi</button>
+          <span class="hint" id="matCount"></span>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin-top:0">Materi tersimpan</h2>
+        <div id="matList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GENERATOR ================= -->
+  <section id="view-generator" hidden>
+    <h1>Generator Kuis</h1>
+    <p class="lead">Pilih catatan atau materi, atur bagiannya, lalu Gemini membuat soal <strong>hanya dari isi materi itu</strong> — lengkap dengan kunci jawaban dan penjelasan.</p>
+    <div class="card">
+      <label class="f" for="genSource">Sumber materi</label>
+      <select id="genSource"></select>
+      <label class="f">Bagian (boleh lebih dari satu)</label>
+      <div class="checks" id="genSections">
+        <label><input type="checkbox" value="Kosa Kata" checked> Kosa Kata</label>
+        <label><input type="checkbox" value="Tata Bahasa" checked> Tata Bahasa</label>
+        <label><input type="checkbox" value="Membaca"> Membaca</label>
+        <label><input type="checkbox" value="Mendengar"> Mendengar</label>
+      </div>
+      <label class="f">Tipe soal</label>
+      <div class="checks" id="genTypes">
+        <label><input type="checkbox" value="mc" checked> Pilihan ganda</label>
+        <label><input type="checkbox" value="tf" checked> True/False</label>
+        <label><input type="checkbox" value="short"> Isian singkat</label>
+        <label><input type="checkbox" value="matching"> Mencocokkan</label>
+      </div>
+      <div class="formgrid" style="margin-top:14px">
+        <div><label class="f" for="genCount">Soal per bagian</label><input type="number" id="genCount" value="5" min="1" max="20"></div>
+        <div><label class="f" for="genLevel">Tingkat kesulitan</label>
+          <select id="genLevel"><option>A1</option><option selected>A2</option><option>B1</option></select></div>
+        <div><label class="f" for="genMinutes">Batas waktu (menit)</label><input type="number" id="genMinutes" value="15" min="1" max="180"></div>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn orange" id="genBtn" style="font-size:1.02rem;padding:11px 22px">Generate kuis dengan Gemini</button>
+        <span class="hint" id="genStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENDENGAR ================= -->
+  <section id="view-mendengar" hidden>
+    <h1>Mendengar</h1>
+    <p class="lead">Upload audio lalu transkrip dengan Gemini, atau tempel link YouTube dan transkripnya. Dari transkrip itu dibuat soal pemahaman — transkrip disembunyikan saat mengerjakan dan baru tampil di halaman review.</p>
+    <div class="grid2">
+      <div class="card">
+        <h2 style="margin-top:0">1. Sumber audio</h2>
+        <label class="f" for="audioFile">Upload audio (mp3 / wav / m4a)</label>
+        <input type="file" id="audioFile" accept="audio/*" style="min-height:44px;padding:8px 0">
+        <div id="audioPlayerBox" hidden>
+          <div class="player">
+            <strong id="audioName">Audio</strong>
+            <audio id="audioEl" controls preload="metadata"></audio>
+            <div class="row tight">
+              <button class="btn ghost small" id="back10Btn">↩ Ulang 10 detik</button>
+              <button class="btn ghost small speed-btn" data-speed="0.75">0.75x</button>
+              <button class="btn ghost small speed-btn on" data-speed="1">1x</button>
+              <button class="btn ghost small speed-btn" data-speed="1.25">1.25x</button>
+            </div>
+          </div>
+          <button class="btn" id="transcribeBtn">Transkrip audio dengan Gemini</button>
+          <p class="hint" id="transcribeStatus"></p>
+        </div>
+        <label class="f" for="ytUrl">…atau link YouTube</label>
+        <div class="row tight">
+          <div class="grow"><input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=…"></div>
+          <button class="btn ghost" id="ytLoadBtn">Muat video</button>
+        </div>
+        <p class="hint">Caption YouTube tidak bisa diambil otomatis dari browser, jadi tempel transkripnya manual di kolom sebelah (di YouTube: tombol … → “Open transcript”). Videonya tetap bisa diputar di halaman soal.</p>
+        <div id="ytBox"></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">2. Transkrip &amp; soal</h2>
+        <label class="f" for="transcriptText">Transkrip</label>
+        <textarea id="transcriptText" rows="10" placeholder="Hasil transkrip Gemini muncul di sini, atau tempel transkrip YouTube…"></textarea>
+        <div class="formgrid" style="margin-top:6px">
+          <div><label class="f" for="listenCount">Jumlah soal</label><input type="number" id="listenCount" value="5" min="1" max="20"></div>
+          <div><label class="f" for="listenLevel">Tingkat</label>
+            <select id="listenLevel"><option>A1</option><option selected>A2</option><option>B1</option></select></div>
+          <div><label class="f" for="listenMinutes">Waktu (menit)</label><input type="number" id="listenMinutes" value="15" min="1" max="180"></div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn orange" id="listenGenBtn">Buat soal Mendengar</button>
+          <span class="hint" id="listenStatus"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KUIS & RIWAYAT ================= -->
+  <section id="view-kuis" hidden>
+    <h1>Kuis &amp; Riwayat</h1>
+    <p class="lead">Kuis yang sudah dibuat siap dikerjakan ulang kapan saja. Ada satu kuis contoh biar kamu bisa langsung merasakan tampilan Moodle-nya tanpa API key.</p>
+    <h2>Kuis siap dikerjakan</h2>
+    <div id="quizList"></div>
+    <h2>Riwayat pengerjaan</h2>
+    <div id="historyList"></div>
+    <h2>Cadangan data</h2>
+    <div class="card">
+      <p style="margin-top:0">Catatan, materi, kuis, dan riwayat tersimpan selama tab ini terbuka. Unduh cadangan JSON untuk menyimpannya, lalu impor lagi kapan pun kamu membuka Bantai Toets.</p>
+      <div class="row">
+        <button class="btn" id="exportBtn">Unduh cadangan (JSON)</button>
+        <label class="btn ghost" style="display:inline-flex;align-items:center;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600">
+          Impor cadangan<input type="file" id="importFile" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENGATURAN ================= -->
+  <section id="view-pengaturan" hidden>
+    <h1>Pengaturan API</h1>
+    <p class="lead">Generate kuis, transkripsi audio, dan OCR memakai <strong>Gemini API</strong> (ada free tier). Tempel API key kamu di sini — key hanya dipakai di browser ini selama tab terbuka, tidak dikirim ke mana-mana selain ke Google.</p>
+    <div class="card" style="max-width:640px">
+      <label class="f" for="apiKeyInput">GEMINI_API_KEY</label>
+      <input type="password" id="apiKeyInput" placeholder="Tempel API key Gemini kamu" autocomplete="off">
+      <p class="hint">Belum punya? Ambil gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Create API key. Tidak perlu kartu kredit untuk free tier.</p>
+      <label class="f" for="modelInput">Model</label>
+      <input type="text" id="modelInput" value="gemini-3.5-flash-lite">
+      <p class="hint">Model bawaan ini sudah terverifikasi jalan. Ganti hanya kalau Google menyarankan model lain.</p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn orange" id="saveKeyBtn">Simpan &amp; tes koneksi</button>
+        <button class="btn ghost" id="clearKeyBtn">Hapus key</button>
+        <span class="hint" id="keyStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ (MOODLE) ================= -->
+  <section id="view-quiz" hidden></section>
+
+  <!-- ================= REVIEW ================= -->
+  <section id="view-review" hidden></section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ================= State (memori sesi ini saja) ================= */
+var uid = function(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); };
+var state = {
+  notes: [], materials: [], quizzes: [], attempts: [],
+  apiKey: "", model: "gemini-3.5-flash-lite",
+  selNoteId: null, audio: null, ytId: null
+};
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function stripHtml(html){ var d = document.createElement("div"); d.innerHTML = html || ""; return d.textContent || ""; }
+var toastTimer = null;
+function toast(msg, isErr){
+  var t = $("toast"); t.textContent = msg;
+  t.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = "toast"; }, 4200);
+}
+function fmtDate(ts){
+  return new Date(ts).toLocaleString("id-ID", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+
+/* ================= Kuis contoh (biar bisa langsung coba) ================= */
+state.quizzes.push({
+  id: "contoh", title: "Kuis Contoh — de/het, V2 & kosa kata dasar",
+  minutes: 10, createdAt: Date.now(), sourceTitle: "Contoh bawaan",
+  questions: [
+    { section:"Kosa Kata", type:"mc", question:"Artikel yang benar untuk kata “huis” adalah…",
+      options:["de","het","een de","de het"], answer:1,
+      explanation:"“Huis” adalah kata benda netral: het huis. Kata majemuk yang berakhiran -huis juga memakai het." },
+    { section:"Kosa Kata", type:"mc", question:"Apa arti kata “langzaam”?",
+      options:["Cepat","Pelan","Keras","Jauh"], answer:1,
+      explanation:"Langzaam = pelan/lambat. Lawannya: snel (cepat)." },
+    { section:"Tata Bahasa", type:"mc", question:"Pilih urutan kata yang benar (aturan V2):",
+      options:["Morgen ik ga naar school.","Morgen ga ik naar school.","Ik morgen ga naar school.","Naar school morgen ik ga."],
+      answer:1,
+      explanation:"Dalam kalimat utama Belanda kata kerja selalu di posisi kedua (V2). Karena “morgen” di depan, subjek “ik” pindah ke belakang kata kerja: Morgen ga ik…" },
+    { section:"Tata Bahasa", type:"tf", question:"Benar atau salah: bentuk lampau (verleden tijd) dari “werken” adalah “werkte”.",
+      options:["True","False"], answer:0,
+      explanation:"Benar. Werken adalah kata kerja lemah: ik werk → ik werkte → ik heb gewerkt." },
+    { section:"Kosa Kata", type:"short", question:"Tulis bentuk jamak (meervoud) dari “boek”.",
+      options:[], answer:"boeken",
+      explanation:"Het boek → de boeken. Bentuk jamak selalu memakai artikel de." },
+    { section:"Kosa Kata", type:"matching", question:"Cocokkan kata Belanda dengan artinya:",
+      options:[], pairs:[{left:"de fiets",right:"sepeda"},{left:"het weer",right:"cuaca"},
+        {left:"mooi",right:"indah/cantik"},{left:"altijd",right:"selalu"}],
+      explanation:"De fiets = sepeda, het weer = cuaca, mooi = indah, altijd = selalu." }
+  ]
+});
+
+/* ================= Navigasi ================= */
+var VIEWS = ["catatan","materi","generator","mendengar","kuis","pengaturan","quiz","review"];
+function showView(name){
+  VIEWS.forEach(function(v){ $("view-" + v).hidden = (v !== name); });
+  var tabs = $("tabs").querySelectorAll("button");
+  tabs.forEach(function(b){ b.classList.toggle("active", b.dataset.view === name); });
+  $("topbar").style.display = (name === "quiz") ? "none" : "";
+  window.scrollTo(0, 0);
+  if (name === "generator") refreshGenSources();
+  if (name === "kuis"){ renderQuizList(); renderHistory(); }
+}
+$("tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-view]");
+  if (b) showView(b.dataset.view);
+});
+
+/* ================= Catatan ================= */
+function renderNotes(){
+  var q = $("noteSearch").value.trim().toLowerCase();
+  var cat = $("noteCatFilter").value;
+  var list = state.notes.slice().sort(function(a,b){
+    return (b.pinned - a.pinned) || (b.updatedAt - a.updatedAt);
+  }).filter(function(n){
+    if (cat && n.category !== cat) return false;
+    if (q && (n.title + " " + stripHtml(n.body)).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var box = $("noteList");
+  if (!list.length){
+    box.innerHTML = '<div class="empty">' + (state.notes.length
+      ? "Tidak ada catatan yang cocok dengan pencarian/filter."
+      : "Belum ada catatan. Klik <strong>+ Catatan baru</strong> untuk mulai.") + "</div>";
+    return;
+  }
+  box.innerHTML = list.map(function(n){
+    return '<button class="note-item' + (n.id === state.selNoteId ? " sel" : "") + '" data-note="' + n.id + '">' +
+      '<span class="t">' + (n.pinned ? "📌 " : "") + esc(n.title || "(tanpa judul)") + "</span>" +
+      '<span class="m"><span class="chip">' + esc(n.category) + "</span><span>" + fmtDate(n.updatedAt) + "</span></span></button>";
+  }).join("");
+}
+function selNote(){ return state.notes.find(function(n){ return n.id === state.selNoteId; }) || null; }
+function openNote(id){
+  state.selNoteId = id;
+  var n = selNote();
+  $("noteEditorEmpty").hidden = !!n;
+  $("noteEditor").hidden = !n;
+  if (n){
+    $("noteTitle").value = n.title;
+    $("noteCat").value = n.category;
+    $("noteBody").innerHTML = n.body;
+    $("notePinBtn").textContent = n.pinned ? "Lepas pin" : "Pin";
+    $("noteSaved").textContent = "Tersimpan " + fmtDate(n.updatedAt);
+    $("noteDeleteBtn").textContent = "Hapus";
+  }
+  renderNotes();
+}
+function saveNoteFromEditor(){
+  var n = selNote(); if (!n) return;
+  n.title = $("noteTitle").value;
+  n.category = $("noteCat").value;
+  n.body = $("noteBody").innerHTML;
+  n.updatedAt = Date.now();
+  $("noteSaved").textContent = "Tersimpan " + new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  renderNotes();
+}
+$("newNoteBtn").addEventListener("click", function(){
+  var n = { id: uid(), title: "", category: "Kosa Kata", body: "<p><br></p>",
+            pinned: false, updatedAt: Date.now() };
+  state.notes.unshift(n);
+  openNote(n.id);
+  $("noteTitle").focus();
+});
+$("noteList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-note]");
+  if (b) openNote(b.dataset.note);
+});
+$("noteSearch").addEventListener("input", renderNotes);
+$("noteCatFilter").addEventListener("change", renderNotes);
+["noteTitle","noteBody"].forEach(function(id){ $(id).addEventListener("input", saveNoteFromEditor); });
+$("noteCat").addEventListener("change", saveNoteFromEditor);
+document.querySelector(".toolbar").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cmd]"); if (!b) return;
+  $("noteBody").focus();
+  var cmd = b.dataset.cmd;
+  if (cmd === "h2") document.execCommand("formatBlock", false, "h2");
+  else if (cmd === "highlight") document.execCommand("hiliteColor", false, "#ffe58a");
+  else if (cmd === "table") document.execCommand("insertHTML", false,
+    "<table><tr><th>Belanda</th><th>Arti</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br></p>");
+  else document.execCommand(cmd, false, null);
+  saveNoteFromEditor();
+});
+$("notePinBtn").addEventListener("click", function(){
+  var n = selNote(); if (!n) return;
+  n.pinned = !n.pinned; openNote(n.id);
+});
+$("noteDeleteBtn").addEventListener("click", function(){
+  var n = selNote(); if (!n) return;
+  if (this.textContent !== "Yakin hapus?"){ this.textContent = "Yakin hapus?"; return; }
+  state.notes = state.notes.filter(function(x){ return x.id !== n.id; });
+  state.selNoteId = null;
+  $("noteEditorEmpty").hidden = false; $("noteEditor").hidden = true;
+  renderNotes(); toast("Catatan dihapus.");
+});
+$("noteQuizBtn").addEventListener("click", function(){
+  var n = selNote(); if (!n) return;
+  if (!stripHtml(n.body).trim()){ toast("Catatannya masih kosong — tulis dulu isinya.", true); return; }
+  showView("generator");
+  $("genSource").value = "note:" + n.id;
+});
+
+/* ================= Materi ================= */
+function renderMaterials(){
+  var box = $("matList");
+  if (!state.materials.length){
+    box.innerHTML = '<div class="empty">Belum ada materi tersimpan.</div>'; return;
+  }
+  box.innerHTML = state.materials.map(function(m){
+    return '<div class="list-item"><div class="grow"><div class="t">' + esc(m.title) + '</div>' +
+      '<div class="m"><span class="chip">' + esc(m.category) + "</span> " +
+      m.text.length.toLocaleString("id-ID") + " karakter · " + fmtDate(m.createdAt) + "</div></div>" +
+      '<button class="btn orange small" data-mat-quiz="' + m.id + '">Buat kuis</button>' +
+      '<button class="btn danger small" data-mat-del="' + m.id + '">Hapus</button></div>';
+  }).join("");
+}
+$("matList").addEventListener("click", function(e){
+  var q = e.target.closest("[data-mat-quiz]"), d = e.target.closest("[data-mat-del]");
+  if (q){ showView("generator"); $("genSource").value = "mat:" + q.dataset.matQuiz; }
+  if (d){
+    if (d.textContent !== "Yakin?"){ d.textContent = "Yakin?"; return; }
+    state.materials = state.materials.filter(function(m){ return m.id !== d.dataset.matDel; });
+    renderMaterials(); toast("Materi dihapus.");
+  }
+});
+$("matText").addEventListener("input", function(){
+  $("matCount").textContent = this.value.length.toLocaleString("id-ID") + " karakter";
+});
+$("matSaveBtn").addEventListener("click", function(){
+  var text = $("matText").value.trim();
+  if (!text){ toast("Isi materinya masih kosong.", true); return; }
+  var title = $("matTitle").value.trim() || "Materi " + fmtDate(Date.now());
+  state.materials.unshift({ id: uid(), title: title, category: $("matCat").value,
+    text: text, createdAt: Date.now() });
+  renderMaterials();
+  toast("Materi “" + title + "” tersimpan. Siap dibuat kuis.");
+});
+function fileToBase64(file){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(String(r.result).split(",")[1]); };
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+$("matFile").addEventListener("change", function(){
+  var file = this.files[0]; if (!file) return;
+  var status = $("matFileStatus");
+  if (!$("matTitle").value.trim()) $("matTitle").value = file.name.replace(/\.[^.]+$/, "");
+  var name = file.name.toLowerCase();
+  if (name.endsWith(".txt") || name.endsWith(".md")){
+    file.text().then(function(t){
+      $("matText").value = t; $("matText").dispatchEvent(new Event("input"));
+      status.textContent = "Teks berhasil dibaca. Periksa preview lalu simpan.";
+    });
+  } else if (name.endsWith(".docx")){
+    if (!window.mammoth){ status.textContent = "Pustaka DOCX gagal dimuat (butuh internet). Coba lagi atau tempel teksnya manual."; return; }
+    status.textContent = "Mengekstrak teks DOCX…";
+    file.arrayBuffer().then(function(buf){ return window.mammoth.extractRawText({arrayBuffer: buf}); })
+      .then(function(res){
+        $("matText").value = res.value; $("matText").dispatchEvent(new Event("input"));
+        status.textContent = "Teks DOCX berhasil diekstrak. Periksa preview lalu simpan.";
+      }).catch(function(){ status.textContent = "Gagal membaca DOCX ini. Coba file lain atau tempel teksnya manual."; });
+  } else if (name.endsWith(".pdf") || file.type.indexOf("image/") === 0){
+    if (!state.apiKey){
+      status.textContent = "PDF/gambar dibaca memakai Gemini (OCR). Isi API key dulu di menu Pengaturan API, lalu upload lagi.";
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024){ status.textContent = "File terlalu besar (maks ±15 MB)."; return; }
+    status.textContent = "Gemini sedang membaca file…";
+    fileToBase64(file).then(function(b64){
+      return geminiCall([
+        { inlineData: { mimeType: file.type || "application/pdf", data: b64 } },
+        { text: "Ekstrak SELURUH teks dari dokumen/gambar ini apa adanya, termasuk kata bahasa Belanda, tabel, dan daftar. Jangan meringkas, jangan menambah komentar. Keluarkan teksnya saja." }
+      ], false);
+    }).then(function(t){
+      $("matText").value = t; $("matText").dispatchEvent(new Event("input"));
+      status.textContent = "Teks berhasil diekstrak Gemini. Periksa preview lalu simpan.";
+    }).catch(function(err){ status.textContent = "Gagal: " + err.message; });
+  } else {
+    status.textContent = "Format tidak didukung. Pakai PDF, DOCX, TXT, atau gambar.";
+  }
+});
+</script>
+<script>
+"use strict";
+/* ================= Gemini API ================= */
+function geminiCall(parts, jsonMode){
+  if (!state.apiKey) return Promise.reject(new Error("API key belum diisi. Buka menu Pengaturan API dulu."));
+  var url = "https://generativelanguage.googleapis.com/v1beta/models/" +
+    encodeURIComponent(state.model) + ":generateContent";
+  var body = { contents: [{ parts: parts }] };
+  if (jsonMode) body.generationConfig = { responseMimeType: "application/json", temperature: 0.4 };
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": state.apiKey },
+    body: JSON.stringify(body)
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if (!res.ok){
+        var msg = (data.error && data.error.message) || ("HTTP " + res.status);
+        throw new Error(msg);
+      }
+      var cand = data.candidates && data.candidates[0];
+      var text = cand && cand.content && cand.content.parts
+        ? cand.content.parts.map(function(p){ return p.text || ""; }).join("") : "";
+      if (!text) throw new Error("Gemini tidak mengembalikan teks. Coba lagi.");
+      return text;
+    });
+  });
+}
+function updateKeyUI(){
+  $("keyDot").className = "key-dot" + (state.apiKey ? " on" : "");
+}
+$("saveKeyBtn").addEventListener("click", function(){
+  var key = $("apiKeyInput").value.trim();
+  if (!key){ toast("Tempel API key-nya dulu.", true); return; }
+  state.apiKey = key;
+  state.model = $("modelInput").value.trim() || "gemini-3.5-flash-lite";
+  updateKeyUI();
+  var btn = this; btn.disabled = true;
+  $("keyStatus").textContent = "Mengetes koneksi ke Gemini…";
+  geminiCall([{ text: "Balas persis: OK" }], false).then(function(){
+    $("keyStatus").textContent = "Koneksi berhasil. Gemini siap dipakai.";
+    toast("API key tersimpan dan koneksi Gemini berhasil.");
+  }).catch(function(err){
+    $("keyStatus").textContent = "Gagal: " + err.message;
+    toast("Koneksi Gemini gagal: " + err.message, true);
+  }).then(function(){ btn.disabled = false; });
+});
+$("clearKeyBtn").addEventListener("click", function(){
+  state.apiKey = ""; $("apiKeyInput").value = "";
+  $("keyStatus").textContent = "Key dihapus dari sesi ini.";
+  updateKeyUI();
+});
+
+/* ================= Generator kuis ================= */
+function refreshGenSources(keep){
+  var sel = $("genSource"), prev = keep || sel.value;
+  var opts = [];
+  state.notes.forEach(function(n){
+    if (stripHtml(n.body).trim())
+      opts.push({ v: "note:" + n.id, t: "Catatan: " + (n.title || "(tanpa judul)") });
+  });
+  state.materials.forEach(function(m){
+    opts.push({ v: "mat:" + m.id, t: "Materi: " + m.title });
+  });
+  if (!opts.length){
+    sel.innerHTML = '<option value="">— belum ada catatan/materi, buat dulu di menu Catatan atau Materi —</option>';
+    return;
+  }
+  sel.innerHTML = opts.map(function(o){
+    return '<option value="' + o.v + '">' + esc(o.t) + "</option>";
+  }).join("");
+  if (opts.some(function(o){ return o.v === prev; })) sel.value = prev;
+}
+function sourceText(value){
+  var parts = String(value || "").split(":");
+  if (parts[0] === "note"){
+    var n = state.notes.find(function(x){ return x.id === parts[1]; });
+    return n ? { title: n.title || "Catatan", text: stripHtml(n.body) } : null;
+  }
+  if (parts[0] === "mat"){
+    var m = state.materials.find(function(x){ return x.id === parts[1]; });
+    return m ? { title: m.title, text: m.text } : null;
+  }
+  return null;
+}
+var TYPE_LABEL = { mc:"pilihan ganda (4 opsi)", tf:"True/False", short:"isian singkat", matching:"mencocokkan (matching, 4 pasangan)" };
+function buildPrompt(srcTitle, srcText, sections, types, count, level, isListening){
+  return "Kamu adalah pembuat soal ujian bahasa Belanda untuk pelajar Indonesia tingkat " + level + ".\n" +
+  "Buat kuis HANYA berdasarkan materi di bawah ini. DILARANG mengarang fakta, kata, atau contoh di luar materi.\n\n" +
+  "MATERI (" + srcTitle + "):\n\"\"\"\n" + srcText.slice(0, 30000) + "\n\"\"\"\n\n" +
+  "ATURAN:\n" +
+  "- Bagian yang dibuat: " + sections.join(", ") + ". Masing-masing bagian tepat " + count + " soal.\n" +
+  "- Tipe soal yang boleh dipakai: " + types.map(function(t){ return TYPE_LABEL[t]; }).join("; ") + ". Variasikan tipenya.\n" +
+  "- Kosa Kata: arti kata, sinonim/antonim, de/het, melengkapi kalimat.\n" +
+  "- Tata Bahasa: urutan kata (V2), konjugasi, kata ganti, bentuk lampau, tekanan kata, dan pola lain yang ada di materi.\n" +
+  "- Membaca: ambil/susun teks bacaan pendek dari materi, taruh di field \"passage\", lalu soal pemahaman tentang teks itu.\n" +
+  (isListening
+    ? "- Mendengar: soal pemahaman isi transkrip audio di atas. JANGAN menyalin transkrip ke soal. Jika tahu perkiraan detik mulai segmen yang ditanyakan, isi \"segmentStart\" (angka detik), kalau tidak yakin kosongkan.\n"
+    : "- Mendengar: soal pemahaman berdasarkan teks materi seolah didengar.\n") +
+  "- Pertanyaan boleh bahasa Indonesia atau Belanda sesuai konteks. Penjelasan selalu bahasa Indonesia, singkat dan jelas.\n" +
+  "- Pilihan ganda: tepat 4 opsi, satu benar, pengecoh masuk akal. True/False: opsi persis [\"True\",\"False\"].\n" +
+  "- Isian singkat: jawaban satu kata/frasa pendek; jika ada alternatif jawaban benar, pisahkan dengan tanda |.\n" +
+  "- Mencocokkan: 4 pasangan di field \"pairs\".\n\n" +
+  "Keluarkan HANYA JSON valid dengan bentuk persis:\n" +
+  "{\"title\":\"judul kuis singkat\",\"questions\":[{\"section\":\"Kosa Kata\",\"type\":\"mc\"," +
+  "\"question\":\"...\",\"passage\":\"\",\"options\":[\"a\",\"b\",\"c\",\"d\"],\"answer\":0," +
+  "\"pairs\":[],\"segmentStart\":null,\"explanation\":\"...\"}]}\n" +
+  "Untuk type \"short\", \"answer\" adalah string jawaban. Untuk \"matching\", \"options\" kosong dan \"pairs\" berisi {\"left\":\"...\",\"right\":\"...\"}.";
+}
+function validateQuestions(raw){
+  if (!raw || !Array.isArray(raw.questions) || !raw.questions.length)
+    throw new Error("Output Gemini tidak berisi soal. Coba generate lagi.");
+  var out = [];
+  raw.questions.forEach(function(q){
+    if (!q || !q.question || ["mc","tf","short","matching"].indexOf(q.type) < 0) return;
+    var item = {
+      section: q.section || "Kosa Kata", type: q.type,
+      question: String(q.question), passage: q.passage ? String(q.passage) : "",
+      options: Array.isArray(q.options) ? q.options.map(String) : [],
+      pairs: Array.isArray(q.pairs) ? q.pairs.filter(function(p){ return p && p.left && p.right; })
+        .map(function(p){ return { left: String(p.left), right: String(p.right) }; }) : [],
+      segmentStart: (typeof q.segmentStart === "number") ? q.segmentStart : null,
+      explanation: q.explanation ? String(q.explanation) : ""
+    };
+    if (q.type === "mc" || q.type === "tf"){
+      if (item.options.length < 2) return;
+      item.answer = Math.max(0, Math.min(item.options.length - 1, parseInt(q.answer, 10) || 0));
+    } else if (q.type === "short"){
+      if (!q.answer) return;
+      item.answer = String(q.answer);
+    } else if (q.type === "matching"){
+      if (item.pairs.length < 2) return;
+    }
+    out.push(item);
+  });
+  if (!out.length) throw new Error("Soal dari Gemini tidak valid. Coba generate lagi.");
+  return out;
+}
+function generateQuiz(opts){
+  /* opts: {srcTitle, srcText, sections, types, count, level, minutes, isListening, media, transcript} */
+  var prompt = buildPrompt(opts.srcTitle, opts.srcText, opts.sections, opts.types,
+    opts.count, opts.level, opts.isListening);
+  return geminiCall([{ text: prompt }], true).then(function(text){
+    var raw;
+    try { raw = JSON.parse(text); }
+    catch (e){
+      var m = text.match(/\{[\s\S]*\}/);
+      if (!m) throw new Error("Output Gemini bukan JSON valid. Coba lagi.");
+      raw = JSON.parse(m[0]);
+    }
+    var questions = validateQuestions(raw);
+    var quiz = {
+      id: uid(), title: raw.title || ("Kuis " + opts.srcTitle),
+      minutes: opts.minutes, createdAt: Date.now(), sourceTitle: opts.srcTitle,
+      questions: questions, media: opts.media || null,
+      transcript: opts.transcript || ""
+    };
+    state.quizzes.unshift(quiz);
+    return quiz;
+  });
+}
+function checkedValues(boxId){
+  return Array.prototype.map.call(
+    $(boxId).querySelectorAll("input:checked"), function(i){ return i.value; });
+}
+$("genBtn").addEventListener("click", function(){
+  var src = sourceText($("genSource").value);
+  if (!src){ toast("Pilih sumber materi dulu — buat catatan atau upload materi.", true); return; }
+  var sections = checkedValues("genSections"), types = checkedValues("genTypes");
+  if (!sections.length){ toast("Pilih minimal satu bagian.", true); return; }
+  if (!types.length){ toast("Pilih minimal satu tipe soal.", true); return; }
+  var btn = this; btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Gemini sedang membuat soal…';
+  $("genStatus").textContent = "";
+  generateQuiz({
+    srcTitle: src.title, srcText: src.text, sections: sections, types: types,
+    count: Math.max(1, Math.min(20, parseInt($("genCount").value, 10) || 5)),
+    level: $("genLevel").value,
+    minutes: Math.max(1, parseInt($("genMinutes").value, 10) || 15),
+    isListening: false
+  }).then(function(quiz){
+    toast("Kuis “" + quiz.title + "” jadi (" + quiz.questions.length + " soal). Selamat mengerjakan!");
+    startQuiz(quiz);
+  }).catch(function(err){
+    $("genStatus").textContent = "Gagal: " + err.message;
+    toast("Generate gagal: " + err.message, true);
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "Generate kuis dengan Gemini";
+  });
+});
+
+/* ================= Mendengar ================= */
+$("audioFile").addEventListener("change", function(){
+  var file = this.files[0]; if (!file) return;
+  if (state.audio && state.audio.url) URL.revokeObjectURL(state.audio.url);
+  state.audio = { file: file, name: file.name, url: URL.createObjectURL(file) };
+  state.ytId = null; $("ytBox").innerHTML = "";
+  $("audioName").textContent = file.name;
+  $("audioEl").src = state.audio.url;
+  $("audioPlayerBox").hidden = false;
+  $("transcribeStatus").textContent = "";
+});
+$("back10Btn").addEventListener("click", function(){
+  var a = $("audioEl"); a.currentTime = Math.max(0, a.currentTime - 10);
+});
+document.querySelectorAll(".speed-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    $("audioEl").playbackRate = parseFloat(b.dataset.speed);
+    document.querySelectorAll(".speed-btn").forEach(function(x){ x.classList.toggle("on", x === b); });
+  });
+});
+$("transcribeBtn").addEventListener("click", function(){
+  if (!state.audio){ toast("Upload audio dulu.", true); return; }
+  if (state.audio.file.size > 15 * 1024 * 1024){
+    toast("Audio terlalu besar (maks ±15 MB). Potong dulu audionya.", true); return;
+  }
+  var btn = this; btn.disabled = true;
+  $("transcribeStatus").textContent = "Gemini sedang mentranskrip…";
+  fileToBase64(state.audio.file).then(function(b64){
+    return geminiCall([
+      { inlineData: { mimeType: state.audio.file.type || "audio/mpeg", data: b64 } },
+      { text: "Transkrip audio bahasa Belanda ini kata demi kata. Awali tiap segmen dengan timestamp perkiraan format [mm:ss]. Keluarkan transkripnya saja, tanpa komentar." }
+    ], false);
+  }).then(function(t){
+    $("transcriptText").value = t;
+    $("transcribeStatus").textContent = "Transkrip selesai — periksa di kolom sebelah, lalu buat soalnya.";
+    toast("Transkrip selesai.");
+  }).catch(function(err){
+    $("transcribeStatus").textContent = "Gagal: " + err.message;
+  }).then(function(){ btn.disabled = false; });
+});
+function ytIdFrom(url){
+  var m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? m[1] : null;
+}
+$("ytLoadBtn").addEventListener("click", function(){
+  var id = ytIdFrom($("ytUrl").value);
+  if (!id){ toast("Link YouTube tidak dikenali. Pastikan formatnya youtube.com/watch?v=… atau youtu.be/…", true); return; }
+  state.ytId = id; state.audio = null; $("audioPlayerBox").hidden = true;
+  $("ytBox").innerHTML = '<div class="yt-wrap"><iframe title="Video YouTube" allowfullscreen ' +
+    'src="https://www.youtube-nocookie.com/embed/' + id + '"></iframe></div>';
+  toast("Video dimuat. Tempel transkripnya di kolom sebelah untuk membuat soal.");
+});
+$("listenGenBtn").addEventListener("click", function(){
+  var transcript = $("transcriptText").value.trim();
+  if (!transcript){ toast("Transkripnya masih kosong — transkrip audio atau tempel transkrip YouTube dulu.", true); return; }
+  var media = null;
+  if (state.audio) media = { type: "audio", url: state.audio.url, name: state.audio.name };
+  else if (state.ytId) media = { type: "youtube", id: state.ytId };
+  var btn = this; btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Gemini sedang membuat soal…';
+  $("listenStatus").textContent = "";
+  generateQuiz({
+    srcTitle: "Transkrip Mendengar", srcText: transcript,
+    sections: ["Mendengar"], types: ["mc", "tf", "short"],
+    count: Math.max(1, Math.min(20, parseInt($("listenCount").value, 10) || 5)),
+    level: $("listenLevel").value,
+    minutes: Math.max(1, parseInt($("listenMinutes").value, 10) || 15),
+    isListening: true, media: media, transcript: transcript
+  }).then(function(quiz){
+    toast("Soal Mendengar jadi. Transkrip disembunyikan selama mengerjakan.");
+    startQuiz(quiz);
+  }).catch(function(err){
+    $("listenStatus").textContent = "Gagal: " + err.message;
+    toast("Generate gagal: " + err.message, true);
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "Buat soal Mendengar";
+  });
+});
+</script>
+<script>
+"use strict";
+/* ================= Mesin kuis gaya Moodle ================= */
+var attempt = null; /* {quiz, idx, answers:{}, flags:{}, secondsLeft, timer, hideTimer, phase} */
+
+function shuffledRights(q){
+  var rights = q.pairs.map(function(p){ return p.right; });
+  /* acak deterministik agar stabil selama pengerjaan */
+  var seed = q.question.length + rights.join("").length;
+  for (var i = rights.length - 1; i > 0; i--){
+    seed = (seed * 9301 + 49297) % 233280;
+    var j = Math.floor((seed / 233280) * (i + 1));
+    var tmp = rights[i]; rights[i] = rights[j]; rights[j] = tmp;
+  }
+  return rights;
+}
+function isAnswered(q, a){
+  if (a === undefined || a === null) return false;
+  if (q.type === "short") return String(a).trim() !== "";
+  if (q.type === "matching")
+    return Array.isArray(a) && a.length === q.pairs.length && a.every(function(x){ return !!x; });
+  return true;
+}
+function isCorrect(q, a){
+  if (!isAnswered(q, a)) return false;
+  if (q.type === "mc" || q.type === "tf") return a === q.answer;
+  if (q.type === "short"){
+    var norm = function(s){ return String(s).trim().toLowerCase().replace(/[.!?]+$/, ""); };
+    return String(q.answer).split("|").map(norm).indexOf(norm(a)) >= 0;
+  }
+  if (q.type === "matching")
+    return q.pairs.every(function(p, i){ return a[i] === p.right; });
+  return false;
+}
+function answerText(q, a){
+  if (!isAnswered(q, a)) return "(tidak dijawab)";
+  if (q.type === "mc" || q.type === "tf") return q.options[a];
+  if (q.type === "short") return String(a);
+  return q.pairs.map(function(p, i){ return p.left + " → " + (a[i] || "…"); }).join("; ");
+}
+function correctText(q){
+  if (q.type === "mc" || q.type === "tf") return q.options[q.answer];
+  if (q.type === "short") return String(q.answer).split("|")[0];
+  return q.pairs.map(function(p){ return p.left + " → " + p.right; }).join("; ");
+}
+
+function startQuiz(quiz){
+  attempt = {
+    quiz: quiz, idx: 0, answers: {}, flags: {},
+    secondsLeft: Math.max(60, (quiz.minutes || 15) * 60),
+    timer: null, hideTimer: false, phase: "doing", startedAt: Date.now()
+  };
+  showView("quiz");
+  renderQuiz();
+  attempt.timer = setInterval(function(){
+    if (!attempt || attempt.phase === "done") return;
+    attempt.secondsLeft--;
+    updateTimerBox();
+    if (attempt.secondsLeft <= 0){
+      toast("Waktu habis — jawaban dikumpulkan otomatis.");
+      submitAttempt();
+    }
+  }, 1000);
+}
+function fmtClock(sec){
+  sec = Math.max(0, sec);
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function updateTimerBox(){
+  var box = $("timeBox"); if (!box || !attempt) return;
+  box.classList.toggle("urgent", attempt.secondsLeft < 60);
+  $("timeText").textContent = attempt.hideTimer ? "Time left --:--:--"
+    : "Time left " + fmtClock(attempt.secondsLeft);
+}
+function mediaHtml(quiz, q){
+  if (!quiz.media) return "";
+  var seg = (q && typeof q.segmentStart === "number")
+    ? '<div class="row tight" style="margin-bottom:12px"><button class="btn ghost small" id="segBtn">▶ Putar bagian ini (' +
+      fmtClock(q.segmentStart) + ")</button></div>" : "";
+  if (quiz.media.type === "audio"){
+    return '<div class="player"><strong>' + esc(quiz.media.name || "Audio soal") + "</strong>" +
+      '<audio id="quizAudio" controls src="' + quiz.media.url + '"></audio>' +
+      '<div class="row tight"><button class="btn ghost small" id="qBack10">↩ Ulang 10 detik</button>' +
+      '<button class="btn ghost small q-speed" data-speed="0.75">0.75x</button>' +
+      '<button class="btn ghost small q-speed on" data-speed="1">1x</button>' +
+      '<button class="btn ghost small q-speed" data-speed="1.25">1.25x</button></div></div>' + seg;
+  }
+  if (quiz.media.type === "youtube"){
+    return '<div class="yt-wrap"><iframe id="quizYt" title="Video soal" allowfullscreen ' +
+      'src="https://www.youtube-nocookie.com/embed/' + quiz.media.id + '"></iframe></div>' + seg;
+  }
+  return "";
+}
+function bindMedia(q){
+  var a = $("quizAudio");
+  if (a){
+    $("qBack10").addEventListener("click", function(){ a.currentTime = Math.max(0, a.currentTime - 10); });
+    document.querySelectorAll(".q-speed").forEach(function(b){
+      b.addEventListener("click", function(){
+        a.playbackRate = parseFloat(b.dataset.speed);
+        document.querySelectorAll(".q-speed").forEach(function(x){ x.classList.toggle("on", x === b); });
+      });
+    });
+  }
+  var seg = $("segBtn");
+  if (seg) seg.addEventListener("click", function(){
+    if (a){ a.currentTime = q.segmentStart; a.play(); }
+    var yt = $("quizYt");
+    if (yt) yt.src = "https://www.youtube-nocookie.com/embed/" + attempt.quiz.media.id +
+      "?start=" + Math.floor(q.segmentStart) + "&autoplay=1";
+  });
+}
+function questionBodyHtml(q, idx){
+  var a = attempt.answers[idx];
+  var html = "";
+  if (q.passage) html += '<div class="passage">' + esc(q.passage) + "</div>";
+  html += '<p class="q-text">' + esc(q.question) + "</p>";
+  if (q.type === "mc" || q.type === "tf"){
+    html += q.options.map(function(opt, i){
+      return '<label class="opt"><input type="radio" name="qopt" value="' + i + '"' +
+        (a === i ? " checked" : "") + '><span class="letter">' +
+        String.fromCharCode(97 + i) + '.</span><span>' + esc(opt) + "</span></label>";
+    }).join("");
+  } else if (q.type === "short"){
+    html += '<label class="hint" for="shortInput" style="display:block;margin-bottom:6px">Answer:</label>' +
+      '<input type="text" id="shortInput" value="' + esc(a || "") + '" autocomplete="off">';
+  } else if (q.type === "matching"){
+    var rights = shuffledRights(q);
+    html += q.pairs.map(function(p, i){
+      var cur = (a && a[i]) || "";
+      return '<div class="match-row"><div>' + esc(p.left) + '</div>' +
+        '<select data-match="' + i + '" aria-label="Pasangan untuk ' + esc(p.left) + '">' +
+        '<option value="">Choose…</option>' +
+        rights.map(function(r){
+          return '<option value="' + esc(r) + '"' + (cur === r ? " selected" : "") + ">" + esc(r) + "</option>";
+        }).join("") + "</select></div>";
+    }).join("");
+  }
+  return html;
+}
+function sidePanelHtml(){
+  var quiz = attempt.quiz;
+  var grid = quiz.questions.map(function(q, i){
+    var cls = (isAnswered(q, attempt.answers[i]) ? "answered " : "") +
+      (i === attempt.idx && attempt.phase === "doing" ? "current" : "");
+    return '<button class="' + cls + '" data-goto="' + i + '" aria-label="Soal ' + (i + 1) + '">' +
+      (attempt.flags[i] ? '<span class="tri"></span>' : "") + (i + 1) + "</button>";
+  }).join("");
+  return '<div class="panel"><h3>Quiz navigation</h3><div class="qgrid">' + grid + "</div>" +
+    '<button class="finish-link" id="finishLink">Finish attempt ...</button></div>' +
+    '<div class="timebox" id="timeBox"><span class="t" id="timeText"></span>' +
+    '<button class="hide-btn" id="hideTimerBtn">' + (attempt.hideTimer ? "Show" : "Hide") + "</button></div>";
+}
+function renderQuiz(){
+  var quiz = attempt.quiz, idx = attempt.idx, q = quiz.questions[idx];
+  var answered = isAnswered(q, attempt.answers[idx]);
+  $("view-quiz").innerHTML =
+    '<div class="moodle">' +
+    '<button class="back-btn" id="quizBack">Back</button>' +
+    "<h1>" + esc(quiz.title) + "</h1>" +
+    '<div class="quiz-meta">' + esc(q.section) + " · " + quiz.questions.length +
+      " soal · batas waktu " + quiz.minutes + " menit</div>" +
+    mediaHtml(quiz, q) +
+    '<div class="moodle-layout"><div>' +
+      '<div class="q-card"><div class="q-info">' +
+        '<div class="qno">Question ' + (idx + 1) + "</div>" +
+        '<div class="st">' + (answered ? "Answer saved" : "Not yet answered") + "</div>" +
+        '<div class="st">Marked out of 1.00</div>' +
+        '<button class="flag-link" id="flagBtn">' +
+          (attempt.flags[idx] ? "⚑ Remove flag" : "⚐ Flag question") + "</button>" +
+      '</div><div class="q-body">' + questionBodyHtml(q, idx) + "</div></div>" +
+      '<div class="q-nav-row">' +
+        (idx > 0 ? '<button class="nav-btn grey" id="prevBtn">Previous page</button>' : "<span></span>") +
+        (idx < quiz.questions.length - 1
+          ? '<button class="nav-btn" id="nextBtn">Next page</button>'
+          : '<button class="nav-btn" id="nextBtn">Finish attempt ...</button>') +
+      "</div>" +
+    '</div><aside class="moodle-side">' + sidePanelHtml() + "</aside></div></div>";
+  updateTimerBox();
+  bindMedia(q);
+  bindQuizEvents();
+}
+function bindQuizEvents(){
+  var quiz = attempt.quiz, idx = attempt.idx, q = quiz.questions[idx];
+  $("quizBack").addEventListener("click", function(){
+    stopAttempt();
+    showView("kuis");
+    toast("Kuis ditinggalkan — jawaban sesi ini tidak disimpan ke riwayat.");
+  });
+  $("flagBtn").addEventListener("click", function(){
+    attempt.flags[idx] = !attempt.flags[idx];
+    renderQuiz();
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      attempt.idx = parseInt(b.dataset.goto, 10);
+      attempt.phase = "doing";
+      renderQuiz();
+    });
+  });
+  $("finishLink").addEventListener("click", renderSummary);
+  $("hideTimerBtn").addEventListener("click", function(){
+    attempt.hideTimer = !attempt.hideTimer;
+    this.textContent = attempt.hideTimer ? "Show" : "Hide";
+    updateTimerBox();
+  });
+  var prev = $("prevBtn"), next = $("nextBtn");
+  if (prev) prev.addEventListener("click", function(){ attempt.idx--; renderQuiz(); });
+  if (next) next.addEventListener("click", function(){
+    if (idx < quiz.questions.length - 1){ attempt.idx++; renderQuiz(); }
+    else renderSummary();
+  });
+  document.querySelectorAll('input[name="qopt"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      attempt.answers[idx] = parseInt(r.value, 10);
+      renderQuiz();
+    });
+  });
+  var short = $("shortInput");
+  if (short) short.addEventListener("input", function(){
+    attempt.answers[idx] = short.value;
+    refreshSideOnly();
+  });
+  document.querySelectorAll("[data-match]").forEach(function(sel){
+    sel.addEventListener("change", function(){
+      var cur = Array.isArray(attempt.answers[idx]) ? attempt.answers[idx].slice()
+        : q.pairs.map(function(){ return ""; });
+      cur[parseInt(sel.dataset.match, 10)] = sel.value;
+      attempt.answers[idx] = cur;
+      refreshSideOnly();
+    });
+  });
+}
+function refreshSideOnly(){
+  var side = document.querySelector(".moodle-side");
+  if (!side) return;
+  side.innerHTML = sidePanelHtml();
+  updateTimerBox();
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      attempt.idx = parseInt(b.dataset.goto, 10);
+      attempt.phase = "doing";
+      renderQuiz();
+    });
+  });
+  $("finishLink").addEventListener("click", renderSummary);
+  $("hideTimerBtn").addEventListener("click", function(){
+    attempt.hideTimer = !attempt.hideTimer;
+    this.textContent = attempt.hideTimer ? "Show" : "Hide";
+    updateTimerBox();
+  });
+  var st = document.querySelector(".q-info .st");
+  if (st) st.textContent = isAnswered(attempt.quiz.questions[attempt.idx],
+    attempt.answers[attempt.idx]) ? "Answer saved" : "Not yet answered";
+}
+function renderSummary(){
+  attempt.phase = "summary";
+  var quiz = attempt.quiz;
+  var rows = quiz.questions.map(function(q, i){
+    return "<tr><td>" + (i + 1) + "</td><td>" +
+      (isAnswered(q, attempt.answers[i]) ? "Answer saved" : "Not yet answered") +
+      (attempt.flags[i] ? " ⚑" : "") + "</td></tr>";
+  }).join("");
+  $("view-quiz").innerHTML =
+    '<div class="moodle"><button class="back-btn" id="sumBack">Back</button>' +
+    "<h1>Summary of attempt</h1>" +
+    '<div class="quiz-meta">' + esc(quiz.title) + "</div>" +
+    '<div class="moodle-layout"><div>' +
+    '<table class="summary-table"><tr><th>Question</th><th>Status</th></tr>' + rows + "</table>" +
+    '<div class="q-nav-row"><button class="nav-btn grey" id="returnBtn">Return to attempt</button>' +
+    '<button class="nav-btn" id="submitAllBtn">Submit all and finish</button></div>' +
+    '</div><aside class="moodle-side">' + sidePanelHtml() + "</aside></div></div>";
+  updateTimerBox();
+  $("sumBack").addEventListener("click", function(){ attempt.phase = "doing"; renderQuiz(); });
+  $("returnBtn").addEventListener("click", function(){ attempt.phase = "doing"; renderQuiz(); });
+  $("submitAllBtn").addEventListener("click", submitAttempt);
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      attempt.idx = parseInt(b.dataset.goto, 10);
+      attempt.phase = "doing";
+      renderQuiz();
+    });
+  });
+  $("finishLink").addEventListener("click", renderSummary);
+  $("hideTimerBtn").addEventListener("click", function(){
+    attempt.hideTimer = !attempt.hideTimer;
+    this.textContent = attempt.hideTimer ? "Show" : "Hide";
+    updateTimerBox();
+  });
+}
+function stopAttempt(){
+  if (attempt && attempt.timer) clearInterval(attempt.timer);
+  attempt = null;
+}
+function submitAttempt(){
+  if (!attempt) return;
+  var quiz = attempt.quiz;
+  var correct = quiz.questions.filter(function(q, i){
+    return isCorrect(q, attempt.answers[i]);
+  }).length;
+  var record = {
+    id: uid(), quizId: quiz.id, title: quiz.title, at: Date.now(),
+    correct: correct, total: quiz.questions.length,
+    answers: JSON.parse(JSON.stringify(attempt.answers))
+  };
+  state.attempts.unshift(record);
+  var answers = attempt.answers;
+  stopAttempt();
+  renderReview(quiz, answers, record);
+}
+
+/* ================= Review ================= */
+function renderReview(quiz, answers, record){
+  var pct = record.total ? Math.round(record.correct / record.total * 100) : 0;
+  var items = quiz.questions.map(function(q, i){
+    var ok = isCorrect(q, answers[i]);
+    return '<div class="review-q">' +
+      '<div class="row tight"><span class="chip">' + esc(q.section) + "</span>" +
+      '<span class="verdict ' + (ok ? "ok" : "no") + '">' +
+        (ok ? "✓ Benar" : "✗ Salah") + " · " + (ok ? "1.00" : "0.00") + " / 1.00</span></div>" +
+      (q.passage ? '<p class="hint" style="white-space:pre-wrap">' + esc(q.passage) + "</p>" : "") +
+      '<p style="font-weight:600;margin:.6em 0">' + (i + 1) + ". " + esc(q.question) + "</p>" +
+      "<p style='margin:.3em 0'>Jawabanmu: <strong>" + esc(answerText(q, answers[i])) + "</strong></p>" +
+      (ok ? "" : "<p style='margin:.3em 0'>Jawaban benar: <strong>" + esc(correctText(q)) + "</strong></p>") +
+      (q.explanation ? '<div class="expl">' + esc(q.explanation) + "</div>" : "") +
+      "</div>";
+  }).join("");
+  $("view-review").innerHTML =
+    "<h1>Review — " + esc(quiz.title) + "</h1>" +
+    '<div class="card" style="margin-bottom:16px"><div class="row">' +
+      '<div><div class="big-score">' + record.correct + " / " + record.total + "</div>" +
+      '<div class="hint">Nilai ' + pct + " dari 100 · " + fmtDate(record.at) + "</div></div>" +
+      '<span class="spacer" style="flex:1"></span>' +
+      '<button class="btn orange" id="retryBtn">Kerjakan lagi</button>' +
+      '<button class="btn ghost" id="reviewBackBtn">Ke Kuis &amp; Riwayat</button>' +
+    "</div></div>" +
+    (quiz.transcript
+      ? '<div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">Transkrip audio</h2>' +
+        '<p style="white-space:pre-wrap;margin:0">' + esc(quiz.transcript) + "</p></div>"
+      : "") +
+    items;
+  showView("review");
+  $("retryBtn").addEventListener("click", function(){ startQuiz(quiz); });
+  $("reviewBackBtn").addEventListener("click", function(){ showView("kuis"); });
+}
+
+/* ================= Daftar kuis & riwayat ================= */
+function renderQuizList(){
+  var box = $("quizList");
+  if (!state.quizzes.length){
+    box.innerHTML = '<div class="empty">Belum ada kuis. Buat dari menu Buat Kuis atau Mendengar.</div>';
+    return;
+  }
+  box.innerHTML = state.quizzes.map(function(q){
+    return '<div class="list-item"><div class="grow"><div class="t">' + esc(q.title) + "</div>" +
+      '<div class="m">' + q.questions.length + " soal · " + q.minutes + " menit · dari " +
+      esc(q.sourceTitle || "-") + " · " + fmtDate(q.createdAt) + "</div></div>" +
+      '<button class="btn orange small" data-start="' + q.id + '">Kerjakan</button>' +
+      (q.id !== "contoh" ? '<button class="btn danger small" data-quiz-del="' + q.id + '">Hapus</button>' : "") +
+      "</div>";
+  }).join("");
+}
+function renderHistory(){
+  var box = $("historyList");
+  if (!state.attempts.length){
+    box.innerHTML = '<div class="empty">Belum ada riwayat. Kerjakan kuis pertamamu di atas.</div>';
+    return;
+  }
+  box.innerHTML = state.attempts.map(function(r){
+    var pct = r.total ? Math.round(r.correct / r.total * 100) : 0;
+    return '<div class="list-item"><div class="score-badge">' + r.correct + "/" + r.total +
+      '<div style="font-size:.72rem;font-weight:600">' + pct + "</div></div>" +
+      '<div class="grow"><div class="t">' + esc(r.title) + "</div>" +
+      '<div class="m">' + fmtDate(r.at) + "</div></div>" +
+      '<button class="btn ghost small" data-review="' + r.id + '">Lihat review</button></div>';
+  }).join("");
+}
+$("quizList").addEventListener("click", function(e){
+  var s = e.target.closest("[data-start]"), d = e.target.closest("[data-quiz-del]");
+  if (s){
+    var quiz = state.quizzes.find(function(q){ return q.id === s.dataset.start; });
+    if (quiz) startQuiz(quiz);
+  }
+  if (d){
+    if (d.textContent !== "Yakin?"){ d.textContent = "Yakin?"; return; }
+    state.quizzes = state.quizzes.filter(function(q){ return q.id !== d.dataset.quizDel; });
+    renderQuizList();
+  }
+});
+$("historyList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-review]"); if (!b) return;
+  var r = state.attempts.find(function(x){ return x.id === b.dataset.review; });
+  var quiz = r && state.quizzes.find(function(q){ return q.id === r.quizId; });
+  if (!quiz){ toast("Kuisnya sudah dihapus, review tidak bisa dibuka.", true); return; }
+  renderReview(quiz, r.answers, r);
+});
+
+/* ================= Cadangan JSON ================= */
+$("exportBtn").addEventListener("click", function(){
+  var data = {
+    app: "bantai-toets", version: 1, exportedAt: new Date().toISOString(),
+    notes: state.notes, materials: state.materials,
+    quizzes: state.quizzes.filter(function(q){ return q.id !== "contoh"; })
+      .map(function(q){ var c = Object.assign({}, q); delete c.media; return c; }),
+    attempts: state.attempts
+  };
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "bantai-toets-cadangan.json";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Cadangan diunduh. Simpan file-nya baik-baik.");
+});
+$("importFile").addEventListener("change", function(){
+  var file = this.files[0]; if (!file) return;
+  file.text().then(function(t){
+    var data = JSON.parse(t);
+    if (!data || data.app !== "bantai-toets") throw new Error("bukan file cadangan Bantai Toets");
+    state.notes = Array.isArray(data.notes) ? data.notes : [];
+    state.materials = Array.isArray(data.materials) ? data.materials : [];
+    var contoh = state.quizzes.find(function(q){ return q.id === "contoh"; });
+    state.quizzes = (Array.isArray(data.quizzes) ? data.quizzes : []).concat(contoh ? [contoh] : []);
+    state.attempts = Array.isArray(data.attempts) ? data.attempts : [];
+    state.selNoteId = null;
+    $("noteEditorEmpty").hidden = false; $("noteEditor").hidden = true;
+    renderNotes(); renderMaterials(); renderQuizList(); renderHistory();
+    toast("Cadangan berhasil diimpor.");
+  }).catch(function(err){
+    toast("Impor gagal: " + err.message, true);
+  });
+  this.value = "";
+});
+
+/* ================= Inisialisasi ================= */
+renderNotes();
+renderMaterials();
+updateKeyUI();
+</script>
+</body>
+</html>
